@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechRisk Compliance Desk</title>
+  <meta name="description" content="Cited answers on Singapore technology risk rules for financial institutions. Independent project, not affiliated with MAS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <!-- Original emblem (shield + ledger lines). Deliberately no MAS, government or bank marks. -->
+      <svg class="emblem" aria-hidden="true" width="36" height="40" viewBox="0 0 36 40" fill="none">
+        <path d="M18 2L33 8v11c0 9.5-6.4 16.8-15 19C9.4 35.8 3 28.5 3 19V8L18 2z" stroke="currentColor" stroke-width="2"/>
+        <path d="M11 15h14M11 20h14M11 25h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>TechRisk Compliance Desk</h1>
+        <p>Cited answers on Singapore technology risk rules for financial institutions</p>
+      </div>
+      <p class="independent">Independent project. Not affiliated with MAS.</p>
+    </div>
+  </header>
+
+  <div class="infobar">
+    <div class="infobar-inner">
+      <span><strong>Sources</strong> 24 MAS notices, TRM Guidelines (Jan 2021), 2 FAQs</span>
+      <span><strong>Index</strong> 555 clauses</span>
+      <span><strong>Retrieval</strong> <span id="mode-label">hybrid search with re-ranking</span></span>
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="conversation" aria-label="Conversation">
+      <div id="welcome" class="card welcome">
+        <div class="card-rule" aria-hidden="true"></div>
+        <div class="card-body">
+          <h2>Ask what the rules require, and see the clause that says so</h2>
+          <p>Questions about technology risk and cyber hygiene for financial institutions in Singapore: incident reporting, system availability and recovery, administrative accounts, patching, or the practices in the Technology Risk Management Guidelines. If the documents don't cover a question, the assistant says so instead of guessing.</p>
+          <table class="coverage">
+            <caption>What the assistant reads</caption>
+            <thead><tr><th scope="col">Documents</th><th scope="col">Count</th><th scope="col">Reference</th></tr></thead>
+            <tbody>
+              <tr><td>Notices on Technology Risk Management</td><td>12</td><td>FSM-N03 to FSM-N25</td></tr>
+              <tr><td>Notices on Cyber Hygiene</td><td>12</td><td>FSM-N04 to FSM-N26</td></tr>
+              <tr><td>Technology Risk Management Guidelines</td><td>1</td><td>January 2021</td></tr>
+              <tr><td>MAS FAQs on the two notices</td><td>2</td><td>31 questions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <ol id="thread" class="thread" aria-live="polite"></ol>
+
+      <form id="composer" class="composer">
+        <label for="question" class="visually-hidden">Your question</label>
+        <textarea id="question" name="question" rows="1" minlength="3" maxlength="500" required
+                  placeholder="Ask about MAS technology risk rules…"></textarea>
+        <button type="submit" id="ask">Ask</button>
+      </form>
+    </section>
+
+    <aside id="record" class="record" aria-labelledby="record-heading">
+      <div class="record-head">
+        <h2 id="record-heading">Cited clause</h2>
+      </div>
+      <div id="record-tabs" class="record-tabs" hidden></div>
+      <div id="record-body" class="record-body">
+        <p class="muted">Select a numbered citation in an answer to see the full clause, who it applies to and where it comes from.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">Independent educational project. Not affiliated with or endorsed by the Monetary Authority of Singapore. Not legal advice; read the cited clause before relying on an answer.</footer>
+</body>
+</html>

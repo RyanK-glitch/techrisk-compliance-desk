@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Secrets: never commit API keys
+.env
+
+# MAS documents and everything generated from them (MAS terms of use: no republishing)
+data/raw/*
+!data/raw/.gitkeep
+data/chunks.jsonl
+data/chroma/
+
+# Evaluation outputs and judge cache (regenerate with: python -m eval.run_eval)
+eval/results/
+eval/.ragas_cache/
+
+# OS
+.DS_Store
