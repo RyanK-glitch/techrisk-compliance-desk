@@ -105,6 +105,7 @@ here once the run on the full question set is finished.
 | LLM | Google Gemini Flash, or a local model through Ollama |
 | Backend | FastAPI |
 | Frontend | Plain HTML, CSS and JavaScript (no framework, no build step) |
+| Container | Docker (CPU-only PyTorch, models baked in, non-root, health check) |
 | Evaluation | RAGAS |
 | Tests | pytest |
 
@@ -139,6 +140,12 @@ set -a; source .env; set +a
 uvicorn api.main:app --port 8000   # UI at http://localhost:8000, API docs at /docs
 ```
 
+Or run it in Docker (the image holds the code and models; your `data/` folder is mounted in):
+
+```bash
+docker compose up --build          # see README.Docker.md
+```
+
 **4. Evaluate** (optional):
 
 ```bash
@@ -161,6 +168,7 @@ data/         SOURCES.md lists the documents; PDFs and generated files are not c
 ## Testing
 
 ```bash
+pip install -r requirements-dev.txt
 python -m pytest
 ```
 
@@ -195,7 +203,7 @@ download them yourself.
 ## Roadmap
 
 - Full RAGAS results table for the three retrieval setups
-- Docker image and cloud deployment
+- Cloud deployment (Docker Hub + Azure)
 
 ## Author
 

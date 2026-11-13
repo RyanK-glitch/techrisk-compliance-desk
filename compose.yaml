@@ -1,0 +1,27 @@
+# Run locally:  docker compose up --build
+# Then open http://localhost:8000
+#
+# Before the first run, build the data on your machine (it is mounted, not baked in):
+#   python -m ingest.build_chunks && python -m retrieval.build_index
+services:
+  server:
+    build:
+      context: .
+    image: techrisk-compliance-desk:local
+    ports:
+      - "8000:8000"
+    # API keys and settings come from .env (never copied into the image).
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Choose the provider from the shell, e.g. LLM_PROVIDER=ollama docker compose up
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      # Lets the container reach Ollama running on your Mac, if LLM_PROVIDER=ollama.
+      OLLAMA_URL: http://host.docker.internal:11434
+    volumes:
+      # chunks.jsonl and chroma/ built from the MAS documents.
+      - ./data:/app/data
+    # bge-large + re-ranker peak at about 1.8 GB in local measurements.
+    mem_limit: 3g
+    restart: unless-stopped

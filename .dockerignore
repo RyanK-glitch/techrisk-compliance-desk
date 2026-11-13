@@ -1,0 +1,27 @@
+# Keep the build context small and keep secrets and MAS content out of the image.
+
+# Secrets and local environments
+**/.env
+**/.venv
+**/.git
+**/.gitignore
+**/.DS_Store
+**/__pycache__
+**/.pytest_cache
+
+# MAS documents and the index built from them: mounted at run time, never baked in
+data/
+
+# Not needed to run the app
+docs/
+eval/
+tests/
+pytest.ini
+requirements-dev.txt
+requirements-eval.txt
+*.md
+
+# Docker files themselves
+**/.dockerignore
+**/Dockerfile*
+**/compose.y*ml
