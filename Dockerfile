@@ -2,10 +2,12 @@
 
 # TechRisk Compliance Desk: FastAPI backend + static web UI.
 #
-# The image holds the code, the Python packages and the two open-source models.
-# It does NOT hold the MAS documents or the index built from them (MAS's terms of use
-# don't allow republishing its content), so the image can be pushed to a public registry.
-# At run time, mount a data/ folder that contains chunks.jsonl and chroma/ (see compose.yaml).
+# The image holds the code, the Python packages, the two open-source models and the
+# search index (data/chunks.jsonl, data/chroma/). Build the index before building the image:
+#   python -m ingest.build_chunks && python -m retrieval.build_index
+#
+# The index contains MAS clause text and MAS's terms of use don't allow republishing it,
+# so push this image to a PRIVATE repository only.
 
 ARG PYTHON_VERSION=3.11.17
 FROM python:${PYTHON_VERSION}-slim AS base
@@ -46,9 +48,10 @@ ENV EMBEDDING_MODEL=${EMBEDDING_MODEL} \
     # The models are already here: never contact the Hugging Face Hub at run time.
     HF_HUB_OFFLINE=1
 
-# 4. Application code, owned by the app user (Chroma needs to write to data/).
+# 4. Application code and the search index, owned by the app user (Chroma writes to data/).
 COPY --chown=appuser:appuser . .
-RUN mkdir -p /app/data && chown appuser:appuser /app/data
+RUN test -f /app/data/chunks.jsonl && test -d /app/data/chroma \
+    || (echo "Missing data/: run ingest.build_chunks and retrieval.build_index first" && exit 1)
 
 USER appuser
 EXPOSE 8000

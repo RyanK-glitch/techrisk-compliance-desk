@@ -9,8 +9,10 @@
 **/__pycache__
 **/.pytest_cache
 
-# MAS documents and the index built from them: mounted at run time, never baked in
-data/
+# The search index (data/chunks.jsonl, data/chroma/) IS copied into the image, so the
+# image contains MAS text: push it to a PRIVATE repository only.
+# The source PDFs are not needed at run time.
+data/raw/
 
 # Not needed to run the app
 docs/

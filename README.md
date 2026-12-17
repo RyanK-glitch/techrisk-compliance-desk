@@ -140,7 +140,7 @@ set -a; source .env; set +a
 uvicorn api.main:app --port 8000   # UI at http://localhost:8000, API docs at /docs
 ```
 
-Or run it in Docker (the image holds the code and models; your `data/` folder is mounted in):
+Or run it in Docker (the image holds the code, models and search index; keep it in a private registry):
 
 ```bash
 docker compose up --build          # see README.Docker.md
